@@ -1,0 +1,30 @@
+# Secretos: nunca subir
+.env
+.env.*
+!.env.example
+QRADAR_TOKEN*.txt
+*token*.txt
+*.pem
+*.crt
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Logs y editores
+logs/
+*.log
+.vscode/
+.idea/
+
+# Config local de clientes MCP (rutas de esta máquina)
+.mcp.json

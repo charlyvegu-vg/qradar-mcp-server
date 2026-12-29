@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="qradar-token" content="{{token}}">
+<title>QRadar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/es.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>QRadar</h1>
+  <span id="connection" class="muted" role="status">Connecting…</span>
+  <span id="demo" class="tag" hidden data-t>Fictitious data</span>
+  <span class="grow"></span>
+  <select id="lang" aria-label="Language" data-t-attr="aria-label"><option value="en" lang="en">English</option><option value="es" lang="es">Español</option></select>
+  <button id="settings-button" type="button" data-t>Settings</button>
+  <button id="llm-button" class="llm" type="button"><span id="llm-name" data-t>Choose model</span><span id="llm-place" class="place" hidden></span></button>
+</header>
+
+<main>
+  <nav role="tablist" aria-label="QRadar data" data-t-attr="aria-label">
+    <button role="tab" data-view="offenses" aria-selected="true" data-t>Offenses</button>
+    <button role="tab" data-view="events" aria-selected="false" data-t>Logs</button>
+    <button role="tab" data-view="sources" aria-selected="false" data-t>Log sources</button>
+    <button role="tab" data-view="sets" aria-selected="false" data-t>Reference sets</button>
+  </nav>
+  <form id="filters" autocomplete="off"></form>
+  <div id="content">
+    <section id="list" aria-live="polite"></section>
+    <aside id="detail" hidden aria-label="Details" data-t-attr="aria-label"></aside>
+  </div>
+</main>
+
+<div id="splitter" role="separator" aria-orientation="horizontal" aria-label="Change the chat height" data-t-attr="aria-label" tabindex="0"></div>
+
+<section id="chat" aria-label="Chat">
+  <div class="chat-head">
+    <h2 data-t>Chat</h2><span id="privacy" class="muted"></span><span class="grow"></span>
+    <button id="new-chat" type="button" class="quiet" data-t>New conversation</button>
+  </div>
+  <div id="log" aria-live="polite"></div>
+  <form id="ask">
+    <textarea id="question" rows="2" maxlength="8000" placeholder="Ask about your offenses, logs or reference sets" aria-label="Question" data-t-attr="aria-label placeholder"></textarea>
+    <button id="send" class="primary" data-t>Send</button>
+  </form>
+</section>
+
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <form id="settings-form" class="dialog-form">
+    <h2 id="settings-title" data-t>Settings</h2>
+    <label><span data-t>Maximum time for each log search</span><select id="timeout"></select>
+      <small class="muted" data-t>Applies to the Logs tab and to the chat. Longer searches use more QRadar resources. This browser remembers it.</small></label>
+    <div class="row end"><button type="button" id="settings-cancel" data-t>Cancel</button><button class="primary" data-t>Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="llm-dialog" aria-labelledby="llm-title">
+  <form id="llm-form" class="dialog-form" autocomplete="off">
+    <h2 id="llm-title" data-t>Which model does the chat use?</h2>
+    <div id="providers" role="radiogroup" aria-label="Provider" data-t-attr="aria-label"></div>
+    <label id="url-row"><span data-t>Address</span><input id="llm-url" type="url" spellcheck="false" list="known-urls"></label>
+    <datalist id="known-urls">
+      <option value="https://generativelanguage.googleapis.com/v1beta/openai">Google Gemini</option>
+      <option value="https://openrouter.ai/api/v1">OpenRouter</option>
+      <option value="https://api.mistral.ai/v1">Mistral</option>
+    </datalist>
+    <label id="key-row"><span data-t>API key</span><input id="llm-key" type="password" autocomplete="off" spellcheck="false"><small id="key-help" class="muted"></small></label>
+    <div class="row">
+      <label class="grow"><span data-t>Model</span><select id="llm-model"></select></label>
+      <button id="load-models" type="button" data-t>Find models</button>
+    </div>
+    <label id="consent-row" class="check"><input id="consent" type="checkbox"><span id="consent-text"></span></label>
+    <p id="llm-error" class="error" role="alert"></p>
+    <div class="row end"><button type="button" id="llm-cancel" data-t>Cancel</button><button class="primary" id="llm-save" data-t>Use this model</button></div>
+  </form>
+</dialog>
+</body>
+</html>

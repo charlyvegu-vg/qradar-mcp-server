@@ -1,0 +1,33 @@
+[project]
+name = "qradar-mcp"
+version = "0.1.0"
+description = "Servidor MCP para IBM QRadar SIEM"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.4,<3",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+    "starlette>=0.40",
+    "uvicorn>=0.30",
+    "anthropic>=2,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+qradar-mcp = "qradar_mcp.server:main"
+qradar-web = "qradar_mcp.web.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qradar_mcp"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
